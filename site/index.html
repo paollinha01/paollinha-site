@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Romântico — Vídeo com som</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #d62828;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  }
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(920px, 96vw);
+    background: rgba(255 255 255 / 0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 36px;
+    margin: 0 auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .hero {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .text {
+    max-width: 56ch;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+  }
+  p {
+    margin: 0 0 16px 0;
+    color: #fff;
+    line-height: 1.45;
+    text-shadow: 0 0 3px rgba(0,0,0,0.4);
+  }
+  .playground {
+    flex: 0 0 320px;
+    height: 260px;
+    border-radius: 14px;
+    background: rgba(255 255 255 / 0.9);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .fujao {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 2px solid rgba(255 84 112 / 0.15);
+    background: linear-gradient(180deg, #fff 0%, #ffeef1 100%);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255 84 112 / 0.12);
+    transition: left 150ms ease, top 150ms ease, opacity 300ms ease, transform 300ms ease;
+    user-select: none;
+    touch-action: manipulation;
+    transform: translate(-50%, -50%);
+  }
+  .message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0 0 0 / 0.55);
+    color: white;
+    font-size: 1.1rem;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+  .message.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .bubble {
+    background: linear-gradient(180deg, #ff4d6d, #ff8aa0);
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    max-width: 90%;
+    text-align: center;
+  }
+  .bubble video {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 14px;
+    margin-top: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    object-fit: cover;
+  }
+  /* Corações animados maiores e bonitos */
+  .heart {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    pointer-events: none;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0 0 5px #ff4c6e);
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 60px;
+    top: 0;
+    border-radius: 36px 36px 0 0;
+    background: linear-gradient(45deg, #ff4c6e, #ff85a2);
+    box-shadow:
+      0 0 8px #ff4c6e,
+      0 0 12px #ff85a2;
+  }
+  .heart::before {
+    left: 18px;
+    transform: rotate(45deg);
+    transform-origin: 0 100%;
+  }
+  .heart::after {
+    left: 6px;
+    transform: rotate(-45deg);
+    transform-origin: 100% 100%;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-20vh) scale(0.6);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="hero">
+      <div class="text">
+        <h1>aperte o botão</h1>
+        <p></p>
+        <p>Dica: no celular toque com calma — o botão reage a toque também.</p>
+      </div>
+      <div class="playground" id="playground" aria-label="Área do botão fujão">
+        <button id="fujao" class="fujao" aria-haspopup="dialog" title="Tente me pegar!">Me aperte 💘</button>
+      </div>
+    </div>
+    <div id="message" class="message" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="bubble" id="bubble">
+        <strong>Você conseguiu!</strong>
+        <div style="margin-top:8px">Jamais esquecerei o instante em que meus olhos cruzaram os seus.</div>
+        <video
+          src="paolla.mp4"
+          autoplay
+          controls
+          playsinline
+          style="max-width: 100%; border-radius: 14px; margin-top: 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.3);"
+          aria-label="Vídeo romântico"
+        ></video>
+        <button id="closeMsg" style="margin-top:12px;padding:8px 14px;border-radius:10px;border:none;font-weight:600;cursor:pointer">Fechar</button>
+      </div>
+    </div>
+<script>
+(function(){
+  const btn = document.getElementById('fujao');
+  const pg = document.getElementById('playground');
+  const msg = document.getElementById('message');
+  const closeMsg = document.getElementById('closeMsg');
+
+  function posicaoInicial() {
+    const rect = pg.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const x = (rect.width - btnRect.width) / 2;
+    const y = (rect.height - btnRect.height) / 2;
+    btn.style.left = x + 'px';
+    btn.style.top  = y + 'px';
+  }
+
+  window.addEventListener('load', posicaoInicial);
+  window.addEventListener('resize', posicaoInicial);
+
+  function moveRandom() {
+    const rect = pg.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+
+    let curX = parseFloat(btn.style.left) || rect.width / 2;
+    let curY = parseFloat(btn.style.top) || rect.height / 2;
+
+    // movimenta +/- 30px para um desafio moderado
+    let x = curX + (Math.random() * 60 - 30);
+    let y = curY + (Math.random() * 60 - 30);
+
+    const pad = 12;
+    x = Math.min(Math.max(pad, x), rect.width - btnRect.width - pad);
+    y = Math.min(Math.max(pad, y), rect.height - btnRect.height - pad);
+
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  btn.addEventListener('mouseenter', (e)=>{
+    moveRandom();
+  });
+
+  btn.addEventListener('touchstart', (e)=>{
+    e.preventDefault();
+    moveRandom();
+  }, {passive:false});
+
+  btn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    msg.classList.add('show');
+    msg.setAttribute('aria-hidden','false');
+    btn.style.transition = 'opacity 300ms ease, transform 300ms ease';
+    btn.style.opacity = '0';
+    btn.style.transform = 'scale(0.85)';
+    setTimeout(()=> {
+      btn.remove();
+    }, 360);
+  });
+
+  closeMsg.addEventListener('click', ()=>{
+    msg.classList.remove('show');
+    msg.setAttribute('aria-hidden','true');
+  });
+
+  msg.addEventListener('click', (e)=>{
+    if (e.target === msg) {
+      msg.classList.remove('show');
+      msg.setAttribute('aria-hidden','true');
+    }
+  });
+
+  btn.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      btn.click();
+    } else if (['ArrowUp','ArrowLeft','ArrowRight','ArrowDown'].includes(e.key)) {
+      moveRandom();
+    }
+  });
+
+  // Corações animados no fundo
+  function criarCoracao() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+    heart.style.opacity = Math.random() * 0.8 + 0.3;
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+  setInterval(criarCoracao, 400);
+
+})();
+</script>
+</body>
+</html>
+
+
